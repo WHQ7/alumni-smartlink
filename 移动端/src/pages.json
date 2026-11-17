@@ -1,0 +1,215 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/register",
+      "style": {
+        "navigationBarTitleText": "注册"
+      }
+    },
+    {
+      "path": "pages/match-hall/match-hall",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/match-hall/item-detail",
+      "style": {
+        "navigationBarTitleText": "详情"
+      }
+    },
+    {
+      "path": "pages/match/detail",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/publish/publish",
+      "style": {
+        "navigationBarTitleText": "发布"
+      }
+    },
+    {
+      "path": "pages/publish/need-edit",
+      "style": {
+        "navigationBarTitleText": "编辑需求"
+      }
+    },
+    {
+      "path": "pages/publish/supply-edit",
+      "style": {
+        "navigationBarTitleText": "编辑供给"
+      }
+    },
+    {
+      "path": "pages/circle/circle",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/circle/publish-post",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/circle/post-detail",
+      "style": {
+        "navigationBarTitleText": "动态详情"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/messages",
+      "style": {
+        "navigationBarTitleText": "消息"
+      }
+    },
+    {
+      "path": "pages/profile/chat-detail",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/profile/edit-profile",
+      "style": {
+        "navigationBarTitleText": "编辑个人信息"
+      }
+    },
+    {
+      "path": "pages/profile/smart-match",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/contact-history",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/friends-list",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/user-profile",
+      "style": {
+        "navigationBarTitleText": "用户主页"
+      }
+    },
+    {
+      "path": "pages/profile/auto-match",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/my-community",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/preferences",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/verification",
+      "style": {
+        "navigationBarTitleText": "校友认证"
+      }
+    },
+    {
+      "path": "pages/profile/user-posts",
+      "style": {
+        "navigationBarTitleText": "用户帖子"
+      }
+    },
+    {
+      "path": "pages/admin/verification-review",
+      "style": {
+        "navigationBarTitleText": "认证审核"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校友智联",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F7FAFC"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#4A5568",
+    "selectedColor": "#1A365D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/match-hall/match-hall",
+        "text": "匹配大厅",
+        "iconPath": "static/icons/match.png",
+        "selectedIconPath": "static/icons/match-active.png"
+      },
+      {
+        "pagePath": "pages/profile/smart-match",
+        "text": "智能匹配",
+        "iconPath": "static/icons/smart.png",
+        "selectedIconPath": "static/icons/smart-active.png"
+      },
+      {
+        "pagePath": "pages/circle/circle",
+        "text": "校友圈",
+        "iconPath": "static/icons/circle.png",
+        "selectedIconPath": "static/icons/circle-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我",
+        "iconPath": "static/icons/profile.png",
+        "selectedIconPath": "static/icons/profile-active.png"
+      }
+    ]
+  },
+	"condition" : { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [
+			{
+				"name": "", //模式名称
+				"path": "", //启动页面，必选
+				"query": "" //启动参数，在页面的onLoad函数里面得到
+			}
+		]
+	}
+}

@@ -1,0 +1,1032 @@
+:root {
+  /* ==================== 主色调 - 深邃蓝 ==================== */
+  --primary-color: #1E3A5F;
+  --primary-light: #2C4F7C;
+  --primary-dark: #152A45;
+  --primary-surface: rgba(30, 58, 95, 0.06);
+  
+  /* 蓝色层次 */
+  --primary-50: #E8EEF4;
+  --primary-100: #C5D1E0;
+  --primary-200: #9FB5C9;
+  --primary-300: #7999B2;
+  --primary-400: #5C829F;
+  --primary-500: #3F6C8C;
+  --primary-600: #2C4F7C;
+  --primary-700: #1E3A5F;
+  --primary-800: #152A45;
+  --primary-900: #0D1B2D;
+
+  /* 金色点缀 - 商务尊贵感 */
+  --gold: #B8860B;
+  --gold-light: #D4A84B;
+  --gold-dark: #8B6914;
+  --gold-surface: rgba(184, 134, 11, 0.08);
+
+  /* 铜色点缀 */
+  --copper: #B87333;
+  --copper-light: #CD853F;
+  --copper-dark: #8B4513;
+
+  /* 辅助色 */
+  --accent-color: #B8860B;
+  --accent-light: #D4A84B;
+  --accent-dark: #8B6914;
+  --success-color: #2D7D46;
+  --warning-color: #B7791F;
+  --danger-color: #C53030;
+  --info-color: #3182CE;
+  
+  /* ==================== 背景色系 ==================== */
+  --bg-primary: #FAFAF8;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F5F3EE;
+  --bg-level-1: #FFFFFF;
+  --bg-level-2: #FAFAF8;
+  --bg-level-3: #F5F3EE;
+  --bg-level-4: #EDEAE3;
+  
+  /* ==================== 文字色系 ==================== */
+  --text-primary: #1A1F2C;
+  --text-secondary: #4A5060;
+  --text-tertiary: #6B7280;
+  --text-muted: #9CA3AF;
+  --text-disabled: #B8BCC4;
+  --text-placeholder: #C4C8D0;
+  --text-inverse: #FFFFFF;
+  
+  /* ==================== 边框色系 ==================== */
+  --border-color: #E8E6E1;
+  --border-light: #F0EEE9;
+  --border-dark: #D4D1C9;
+  
+  /* ==================== 阴影系统 ==================== */
+  --shadow-xs: 0 1px 3px rgba(26, 31, 44, 0.04);
+  --shadow-sm: 0 2px 8px rgba(26, 31, 44, 0.06);
+  --shadow-md: 0 4px 16px rgba(26, 31, 44, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 31, 44, 0.12);
+  --shadow-xl: 0 16px 40px rgba(26, 31, 44, 0.16);
+  --shadow-primary: 0 4px 20px rgba(30, 58, 95, 0.15);
+  --shadow-gold: 0 4px 20px rgba(184, 134, 11, 0.2);
+  
+  /* ==================== 圆角系统 ==================== */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  
+  /* ==================== 过渡动画 ==================== */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* ==================== 渐变 ==================== */
+  --gradient-gold: linear-gradient(135deg, #D4A84B 0%, #B8860B 50%, #8B6914 100%);
+  --gradient-primary: linear-gradient(135deg, #2C4F7C 0%, #1E3A5F 100%);
+  --gradient-hero: linear-gradient(135deg, #1E3A5F 0%, #152A45 100%);
+}
+
+/* ==================== 管理后台主题 - 蓝白金配色 ==================== */
+:root {
+  --admin-bg-primary: #FAFAF8;
+  --admin-bg-secondary: #FFFFFF;
+  --admin-bg-tertiary: #F5F3EE;
+  --admin-bg-card: rgba(255, 255, 255, 0.95);
+  --admin-bg-glass: rgba(30, 58, 95, 0.03);
+  
+  --admin-primary: #1E3A5F;
+  --admin-primary-light: #2C4F7C;
+  --admin-primary-dark: #152A45;
+  --admin-accent: #B8860B;
+  --admin-accent-light: #D4A84B;
+  --admin-accent-dark: #8B6914;
+  --admin-success: #2D7D46;
+  --admin-warning: #B7791F;
+  --admin-danger: #C53030;
+  --admin-info: #3182CE;
+  
+  --admin-text-primary: #1A1F2C;
+  --admin-text-secondary: #4A5060;
+  --admin-text-muted: #6B7280;
+  --admin-text-highlight: #1E3A5F;
+  
+  --admin-border: #E8E6E1;
+  --admin-border-light: #F0EEE9;
+  --admin-border-accent: rgba(30, 58, 95, 0.2);
+  
+  --admin-shadow-sm: 0 1px 3px rgba(26, 31, 44, 0.04);
+  --admin-shadow-md: 0 2px 8px rgba(26, 31, 44, 0.06);
+  --admin-shadow-lg: 0 4px 16px rgba(26, 31, 44, 0.08);
+  --admin-shadow-xl: 0 8px 24px rgba(26, 31, 44, 0.12);
+  --admin-shadow-glow: 0 0 20px rgba(30, 58, 95, 0.15);
+  
+  --admin-gradient-primary: linear-gradient(135deg, #2C4F7C 0%, #1E3A5F 100%);
+  --admin-gradient-accent: linear-gradient(135deg, #D4A84B 0%, #B8860B 50%, #8B6914 100%);
+  --admin-gradient-success: linear-gradient(135deg, #2D7D46 0%, #236B3A 100%);
+  --admin-gradient-warning: linear-gradient(135deg, #B7791F 0%, #92610F 100%);
+  --admin-gradient-danger: linear-gradient(135deg, #C53030 0%, #9B2C2C 100%);
+  --admin-gradient-bg: linear-gradient(135deg, #FAFAF8 0%, #FFFFFF 50%, #F5F3EE 100%);
+  
+  --admin-radius-sm: 6px;
+  --admin-radius-md: 10px;
+  --admin-radius-lg: 14px;
+  --admin-radius-xl: 20px;
+  
+  --admin-transition-fast: 150ms ease;
+  --admin-transition-normal: 250ms ease;
+  --admin-transition-slow: 400ms ease;
+}
+
+/* ==================== 基础重置 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(30, 58, 95, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(184, 134, 11, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==================== 容器 ==================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page-container {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+/* ==================== 卡片 ==================== */
+.card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-light);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== 按钮 ==================== */
+.btn-primary {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-accent {
+  background: var(--gradient-gold);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.btn-accent:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ==================== 标签 ==================== */
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  transition: all var(--transition-fast);
+}
+
+.tag-demand {
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+.tag-supply {
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  color: #166534;
+  border: 1px solid #A7F3D0;
+}
+
+/* ==================== 文字对齐 ==================== */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* ==================== 间距 ==================== */
+.mt-10 {
+  margin-top: 10px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+/* ==================== 弹性布局 ==================== */
+.flex {
+  display: flex;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==================== 链接 ==================== */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+/* ==================== 标题 ==================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1, h2, h3 {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
+}
+
+/* ==================== 选中样式 ==================== */
+::selection {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* ==================== 滚动条 ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ==================== 管理后台样式 ==================== */
+.admin-glass-card {
+  background: var(--admin-bg-secondary);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  transition: border-color 0.2s ease;
+}
+
+.admin-glass-card:hover {
+  border-color: var(--admin-border-accent);
+}
+
+.admin-stat-card {
+  background: var(--admin-bg-secondary);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.admin-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--admin-gradient-primary);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.admin-stat-card:hover::before {
+  opacity: 1;
+}
+
+.admin-stat-card:hover {
+  border-color: var(--admin-border-accent);
+}
+
+.admin-gradient-text {
+  background: var(--admin-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.admin-btn {
+  padding: 10px 20px;
+  border-radius: var(--admin-radius-md);
+  border: 1px solid var(--admin-border);
+  background: var(--admin-bg-secondary);
+  color: var(--admin-text-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-btn:hover {
+  background: var(--admin-gradient-primary);
+  border-color: transparent;
+}
+
+.admin-btn-primary {
+  background: var(--admin-gradient-primary);
+  border: none;
+  color: white;
+}
+
+.admin-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--admin-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--admin-bg-secondary);
+  border: 1px solid var(--admin-border);
+  color: var(--admin-text-primary);
+}
+
+.admin-tag-success {
+  background: rgba(72, 187, 120, 0.1);
+  border-color: rgba(72, 187, 120, 0.3);
+  color: var(--admin-success);
+}
+
+.admin-tag-warning {
+  background: rgba(237, 137, 54, 0.1);
+  border-color: rgba(237, 137, 54, 0.3);
+  color: var(--admin-warning);
+}
+
+.admin-tag-danger {
+  background: rgba(252, 129, 129, 0.1);
+  border-color: rgba(252, 129, 129, 0.3);
+  color: var(--admin-danger);
+}
+
+.admin-tag-info {
+  background: rgba(99, 179, 237, 0.1);
+  border-color: rgba(99, 179, 237, 0.3);
+  color: var(--admin-info);
+}
+
+.admin-divider {
+  height: 1px;
+  background: var(--admin-border);
+  margin: 20px 0;
+}
+
+/* ==================== 装饰元素 ==================== */
+.decorative-line {
+  width: 4px;
+  height: 28px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.decorative-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+
+.decorative-corner.top-left {
+  top: 12px;
+  left: 12px;
+  border-width: 2px 0 0 2px;
+}
+
+.decorative-corner.top-right {
+  top: 12px;
+  right: 12px;
+  border-width: 2px 2px 0 0;
+}
+
+.decorative-corner.bottom-left {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 2px 2px;
+}
+
+.decorative-corner.bottom-right {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ==================== 金色边框卡片 ==================== */
+.card-gold-bordered {
+  position: relative;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.card-gold-bordered::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* ==================== 商务风格徽章 ==================== */
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: var(--gold-surface);
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+
+/* ==================== Element Plus 前台页面主题覆盖 ==================== */
+/* 弹窗样式 - 温暖商务风格 */
+.el-dialog {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--border-light) !important;
+  padding: 16px 20px !important;
+}
+
+.el-dialog__title {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+}
+
+.el-dialog__body {
+  color: var(--text-secondary) !important;
+  padding: 20px !important;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--border-light) !important;
+  padding: 16px 20px !important;
+}
+
+/* 消息框样式 */
+.el-message-box {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.el-message-box__title {
+  color: var(--text-primary) !important;
+}
+
+.el-message-box__content {
+  color: var(--text-secondary) !important;
+}
+
+/* 弹出框样式 */
+.el-popover.el-popper {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-popper.is-light {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 下拉菜单样式 */
+.el-select-dropdown {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-dropdown-menu {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-select-dropdown__item,
+.el-dropdown-menu__item {
+  color: var(--text-primary) !important;
+}
+
+.el-select-dropdown__item:hover,
+.el-dropdown-menu__item:hover {
+  background: var(--bg-tertiary) !important;
+}
+
+.el-select-dropdown__item.selected,
+.el-dropdown-menu__item.selected {
+  color: var(--primary-color) !important;
+  background: var(--primary-surface) !important;
+}
+
+/* 日期选择器样式 */
+.el-picker-panel {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-date-picker .el-date-picker__header-label,
+.el-date-picker .el-date-table th {
+  color: var(--text-primary) !important;
+}
+
+.el-date-picker .el-date-table td.available .el-date-table-cell__text {
+  color: var(--text-secondary) !important;
+}
+
+.el-date-picker .el-date-table td.today .el-date-table-cell__text {
+  color: var(--primary-color) !important;
+}
+
+.el-date-picker .el-date-table td.in-range .el-date-table-cell__text {
+  background: var(--primary-surface) !important;
+}
+
+/* ==================== Element Plus 管理后台深色主题覆盖 ==================== */
+.admin-page .el-dialog,
+.admin-page .el-message-box,
+.admin-page .el-popover.el-popper,
+.admin-page .el-select-dropdown,
+.admin-page .el-dropdown-menu,
+.admin-page .el-picker-panel {
+  background: var(--admin-bg-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+}
+
+.admin-page .el-dialog__title,
+.admin-page .el-message-box__title {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-dialog__body,
+.admin-page .el-message-box__content {
+  color: var(--admin-text-secondary) !important;
+}
+
+.admin-page .el-select-dropdown__item,
+.admin-page .el-dropdown-menu__item {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-select-dropdown__item:hover,
+.admin-page .el-dropdown-menu__item:hover {
+  background: var(--admin-bg-tertiary) !important;
+}
+
+.admin-page .el-select-dropdown__item.selected,
+.admin-page .el-dropdown-menu__item.selected {
+  color: var(--admin-primary) !important;
+  background: rgba(30, 58, 95, 0.1) !important;
+}
+
+.admin-page .el-popper.is-light {
+  background: var(--admin-bg-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-date-picker .el-date-picker__header-label,
+.admin-page .el-date-picker .el-date-table th {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-date-picker .el-date-table td.available .el-date-table-cell__text {
+  color: var(--admin-text-secondary) !important;
+}
+
+.admin-page .el-date-picker .el-date-table td.today .el-date-table-cell__text {
+  color: var(--admin-primary) !important;
+}
+
+.admin-page .el-date-picker .el-date-table td.in-range .el-date-table-cell__text {
+  background: rgba(30, 58, 95, 0.15) !important;
+}
+
+/* ==================== Element Plus Loading 样式 ==================== */
+/* 前台页面加载遮罩 - 柔和商务风格 */
+.page-container .el-loading-mask {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(4px);
+}
+
+.page-container .el-loading-spinner .circular {
+  width: 36px;
+  height: 36px;
+}
+
+.page-container .el-loading-spinner .path {
+  stroke: var(--primary-color);
+  stroke-width: 3;
+}
+
+.page-container .el-loading-spinner .el-loading-text {
+  color: var(--text-secondary) !important;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* 管理后台加载遮罩 - 蓝白金配色 */
+.admin-page .el-loading-mask {
+  background: rgba(250, 250, 248, 0.85) !important;
+  backdrop-filter: blur(4px);
+}
+
+.admin-page .el-loading-spinner .path {
+  stroke: var(--admin-primary);
+}
+
+.admin-page .el-loading-spinner .el-loading-text {
+  color: var(--admin-text-primary) !important;
+}
+
+.el-empty__description {
+  color: var(--admin-text-muted) !important;
+}
+
+/* ==================== Element Plus 表格深色主题 ==================== */
+.el-table {
+  --el-table-bg-color: transparent !important;
+  --el-table-tr-bg-color: transparent !important;
+  --el-table-header-bg-color: var(--admin-bg-tertiary) !important;
+  --el-table-header-text-color: var(--admin-text-primary) !important;
+  --el-table-text-color: var(--admin-text-primary) !important;
+  --el-table-row-hover-bg-color: var(--admin-bg-tertiary) !important;
+  --el-table-border-color: var(--admin-border) !important;
+}
+
+.el-table th.el-table__cell {
+  background: var(--admin-bg-tertiary) !important;
+  color: var(--admin-text-primary) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.el-table td.el-table__cell {
+  background: transparent !important;
+  color: var(--admin-text-primary) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: var(--admin-bg-tertiary) !important;
+}
+
+.el-table__body tr:hover > td.el-table__cell {
+  background: var(--admin-bg-tertiary) !important;
+}
+
+.el-table__empty-block {
+  background: var(--admin-bg-secondary) !important;
+}
+
+.el-table__empty-text {
+  color: var(--admin-text-muted) !important;
+}
+
+.el-table--border::after,
+.el-table--group::after,
+.el-table::before {
+  background-color: var(--admin-border) !important;
+}
+
+.el-table__fixed-right::before,
+.el-table__fixed::before {
+  background-color: var(--admin-border) !important;
+}
+
+/* ==================== Element Plus 滚动条深色主题 ==================== */
+.el-scrollbar__bar.is-horizontal .el-scrollbar__thumb,
+.el-scrollbar__bar.is-vertical .el-scrollbar__thumb {
+  background: var(--admin-border) !important;
+}
+
+.el-scrollbar__bar.is-horizontal .el-scrollbar__thumb:hover,
+.el-scrollbar__bar.is-vertical .el-scrollbar__thumb:hover {
+  background: var(--admin-text-muted) !important;
+}
+
+/* ==================== 分割线 ==================== */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 24px 0;
+}
+
+.divider-section {
+  height: 16px;
+  background: var(--bg-level-3);
+}
+
+/* ==================== 管理后台 el-select 下拉框深色主题 ==================== */
+.admin-select-dropdown {
+  background: var(--admin-bg-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius-md) !important;
+  box-shadow: var(--admin-shadow-lg) !important;
+}
+
+.admin-select-dropdown .el-select-dropdown__item {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-select-dropdown .el-select-dropdown__item:hover {
+  background: var(--admin-bg-tertiary) !important;
+}
+
+.admin-select-dropdown .el-select-dropdown__item.selected {
+  color: var(--admin-primary) !important;
+  background: rgba(30, 58, 95, 0.1) !important;
+}
+
+.admin-select-dropdown .el-select-dropdown__item.is-disabled {
+  color: var(--admin-text-muted) !important;
+}
+
+.admin-select-dropdown .el-popper__arrow::before {
+  background: var(--admin-bg-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+}
+
+/* ==================== 管理后台 el-select 输入框深色主题 ==================== */
+.admin-page .el-select .el-select__wrapper {
+  background: var(--admin-bg-tertiary) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius-md) !important;
+  box-shadow: none !important;
+}
+
+.admin-page .el-select .el-select__wrapper:hover {
+  border-color: var(--admin-border-accent) !important;
+}
+
+.admin-page .el-select .el-select__wrapper.is-focused {
+  border-color: var(--admin-primary) !important;
+}
+
+.admin-page .el-select .el-select__placeholder {
+  color: var(--admin-text-muted) !important;
+}
+
+.admin-page .el-select .el-select__selected-item {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-select .el-select__input {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-select .el-select__caret {
+  color: var(--admin-text-muted) !important;
+}
+
+/* ==================== 管理后台 el-input 输入框深色主题 ==================== */
+.admin-page .el-input .el-input__wrapper {
+  background: var(--admin-bg-tertiary) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius-md) !important;
+  box-shadow: none !important;
+}
+
+.admin-page .el-input .el-input__wrapper:hover {
+  border-color: var(--admin-border-accent) !important;
+}
+
+.admin-page .el-input .el-input__wrapper.is-focus {
+  border-color: var(--admin-primary) !important;
+}
+
+.admin-page .el-input .el-input__inner {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-input .el-input__inner::placeholder {
+  color: var(--admin-text-muted) !important;
+}
+
+/* ==================== 管理后台日期范围选择器深色主题 ==================== */
+.admin-page .el-date-editor.el-range-editor {
+  background: var(--admin-bg-tertiary) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius-md) !important;
+  box-shadow: none !important;
+}
+
+.admin-page .el-date-editor.el-range-editor:hover {
+  border-color: var(--admin-border-accent) !important;
+}
+
+.admin-page .el-date-editor.el-range-editor.is-active {
+  border-color: var(--admin-primary) !important;
+}
+
+.admin-page .el-date-editor .el-range-input {
+  background: transparent !important;
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-date-editor .el-range-input::placeholder {
+  color: var(--admin-text-muted) !important;
+}
+
+.admin-page .el-date-editor .el-range-separator {
+  color: var(--admin-text-muted) !important;
+}
+
+.admin-page .el-date-editor .el-input__icon {
+  color: var(--admin-text-muted) !important;
+}
+
+/* ==================== 管理后台分页按钮深色主题 ==================== */
+.admin-page .el-pagination .btn-prev,
+.admin-page .el-pagination .btn-next {
+  background: var(--admin-bg-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+  color: var(--admin-text-secondary) !important;
+  border-radius: var(--admin-radius-sm) !important;
+}
+
+.admin-page .el-pagination .btn-prev:hover,
+.admin-page .el-pagination .btn-next:hover {
+  border-color: var(--admin-border-accent) !important;
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-pagination .btn-prev:disabled,
+.admin-page .el-pagination .btn-next:disabled {
+  background: var(--admin-bg-tertiary) !important;
+  border-color: var(--admin-border-light) !important;
+  color: var(--admin-text-muted) !important;
+  cursor: not-allowed;
+}
+
+.admin-page .el-pagination .btn-prev .el-icon,
+.admin-page .el-pagination .btn-next .el-icon {
+  color: var(--admin-text-secondary) !important;
+}
+
+.admin-page .el-pagination .btn-prev:hover .el-icon,
+.admin-page .el-pagination .btn-next:hover .el-icon {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-page .el-pagination .btn-prev:disabled .el-icon,
+.admin-page .el-pagination .btn-next:disabled .el-icon {
+  color: var(--admin-text-muted) !important;
+}
+
+/* ==================== 管理后台日期选择器弹出层深色主题 ==================== */
+.admin-date-picker {
+  background: var(--admin-bg-secondary) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius-md) !important;
+}
+
+.admin-date-picker .el-date-picker__header-label,
+.admin-date-picker .el-date-table th {
+  color: var(--admin-text-primary) !important;
+}
+
+.admin-date-picker .el-date-table td.available .el-date-table-cell__text {
+  color: var(--admin-text-secondary) !important;
+}
+
+.admin-date-picker .el-date-table td.today .el-date-table-cell__text {
+  color: var(--admin-primary) !important;
+}
+
+.admin-date-picker .el-date-table td.in-range .el-date-table-cell__text {
+  background: rgba(30, 58, 95, 0.15) !important;
+}
+
+.admin-date-picker .el-date-table td.selected .el-date-table-cell__text {
+  background: var(--admin-primary) !important;
+  color: white !important;
+}
+
+.admin-date-picker .el-date-picker__prev-btn,
+.admin-date-picker .el-date-picker__next-btn {
+  color: var(--admin-text-secondary) !important;
+}
+
+.admin-date-picker .el-month-table td,
+.admin-date-picker .el-year-table td {
+  color: var(--admin-text-secondary) !important;
+}
+
+.admin-date-picker .el-month-table td.today .cell,
+.admin-date-picker .el-year-table td.today .cell {
+  color: var(--admin-primary) !important;
+}
+
+.admin-date-picker .el-month-table td.current .cell,
+.admin-date-picker .el-year-table td.current .cell {
+  color: var(--admin-primary) !important;
+}

@@ -1,0 +1,480 @@
+@import './variables.scss';
+
+/* ==================== 弹性布局 ==================== */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== 文字省略 ==================== */
+@mixin ellipsis($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    overflow: hidden;
+  }
+}
+
+/* ==================== 卡片样式 ==================== */
+@mixin card {
+  background-color: $surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  padding: $card-padding;
+}
+
+@mixin card-flat {
+  background-color: $surface;
+  border-radius: $radius-lg;
+  padding: $card-padding;
+  border: 1rpx solid $border;
+}
+
+/* ==================== 按钮样式 ==================== */
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $primary;
+  color: $surface;
+
+  &:active:not(:disabled) {
+    background-color: $primary-dark;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background-color: $surface;
+  color: $primary;
+  border: $border-width $border-style $primary;
+
+  &:active:not(:disabled) {
+    background-color: $background;
+  }
+}
+
+@mixin button-ghost {
+  @include button-base;
+  background-color: transparent;
+  color: $primary;
+
+  &:active:not(:disabled) {
+    background-color: $primary-surface;
+  }
+}
+
+@mixin button-danger {
+  @include button-base;
+  background-color: $error;
+  color: $surface;
+
+  &:active:not(:disabled) {
+    opacity: $opacity-active;
+  }
+}
+
+/* ==================== 输入框样式 ==================== */
+@mixin input-base {
+  width: 100%;
+  height: $input-height;
+  padding: 0 $spacing-base;
+  font-size: $font-size-base;
+  color: $text-primary;
+  background-color: $surface;
+  border: $border-width $border-style $border-color;
+  border-radius: $radius-base;
+  transition: all $transition-fast;
+
+  &:focus {
+    border-color: $primary;
+    outline: none;
+  }
+
+  &::placeholder {
+    color: $text-placeholder;
+  }
+}
+
+@mixin input-sm {
+  height: $input-height-sm;
+  font-size: $font-size-sm;
+  padding: 0 $spacing-sm;
+}
+
+/* ==================== 安全区域 ==================== */
+@mixin safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@mixin safe-area-top {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ==================== 分割线 ==================== */
+@mixin divider {
+  height: 1rpx;
+  background-color: $border;
+  margin: $spacing-base 0;
+}
+
+@mixin divider-section {
+  height: 16rpx;
+  background-color: $bg-level-3;
+  margin: 0;
+}
+
+/* ==================== 标签样式 ==================== */
+@mixin tag-base {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  font-size: $font-size-xs;
+  border-radius: $radius-sm;
+}
+
+@mixin tag-primary {
+  @include tag-base;
+  background-color: $primary-surface;
+  color: $primary;
+}
+
+@mixin tag-success {
+  @include tag-base;
+  background-color: rgba($success, 0.1);
+  color: $success;
+}
+
+@mixin tag-warning {
+  @include tag-base;
+  background-color: rgba($warning, 0.1);
+  color: $warning;
+}
+
+@mixin tag-error {
+  @include tag-base;
+  background-color: rgba($error, 0.1);
+  color: $error;
+}
+
+/* ==================== 头像样式 ==================== */
+@mixin avatar($size: $avatar-base) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: $border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: $font-weight-semibold;
+  color: $surface;
+}
+
+/* ==================== 徽章样式 ==================== */
+@mixin badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  font-size: $font-size-xs;
+  color: $surface;
+  background-color: $error;
+  border-radius: $radius-full;
+  font-weight: $font-weight-medium;
+}
+
+/* ==================== 列表项样式 ==================== */
+@mixin list-item {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md;
+  background-color: $surface;
+  border-bottom: 1rpx solid $border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    background-color: $bg-level-2;
+  }
+}
+
+/* ==================== 固定定位 ==================== */
+@mixin fixed-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-fixed;
+}
+
+@mixin fixed-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-fixed;
+}
+
+/* ==================== 绝对定位 ==================== */
+@mixin absolute-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ==================== 遮罩层 ==================== */
+@mixin overlay($color: rgba(0, 0, 0, 0.5)) {
+  @include absolute-full;
+  background-color: $color;
+  z-index: $z-modal-backdrop;
+}
+
+/* ==================== 文字样式 ==================== */
+@mixin text-primary {
+  color: $text-primary;
+}
+
+@mixin text-secondary {
+  color: $text-secondary;
+}
+
+@mixin text-tertiary {
+  color: $text-tertiary;
+}
+
+@mixin text-disabled {
+  color: $text-disabled;
+}
+
+/* ==================== 尺寸 ==================== */
+@mixin size($size) {
+  width: $size;
+  height: $size;
+}
+
+@mixin square($size) {
+  width: $size;
+  height: $size;
+}
+
+@mixin circle($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+}
+
+/* ==================== 清除默认样式 ==================== */
+@mixin reset-button {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  outline: none;
+  cursor: pointer;
+}
+
+@mixin reset-input {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  outline: none;
+  appearance: none;
+}
+
+/* ==================== 滚动容器 ==================== */
+@mixin scroll-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin scroll-y {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==================== 主题色背景 ==================== */
+@mixin bg-primary {
+  background-color: $primary;
+  color: $surface;
+}
+
+@mixin bg-success {
+  background-color: $success;
+  color: $surface;
+}
+
+@mixin bg-warning {
+  background-color: $warning;
+  color: $surface;
+}
+
+@mixin bg-error {
+  background-color: $error;
+  color: $surface;
+}
+
+/* ==================== 边框 ==================== */
+@mixin border($color: $border, $width: $border-width) {
+  border: $width solid $color;
+}
+
+@mixin border-t($color: $border, $width: $border-width) {
+  border-top: $width solid $color;
+}
+
+@mixin border-b($color: $border, $width: $border-width) {
+  border-bottom: $width solid $color;
+}
+
+@mixin border-l($color: $border, $width: $border-width) {
+  border-left: $width solid $color;
+}
+
+@mixin border-r($color: $border, $width: $border-width) {
+  border-right: $width solid $color;
+}
+
+/* ==================== 阴影 ==================== */
+@mixin shadow-xs {
+  box-shadow: $shadow-xs;
+}
+
+@mixin shadow-sm {
+  box-shadow: $shadow-sm;
+}
+
+@mixin shadow-base {
+  box-shadow: $shadow-base;
+}
+
+@mixin shadow-lg {
+  box-shadow: $shadow-lg;
+}
+
+@mixin shadow-xl {
+  box-shadow: $shadow-xl;
+}
+
+/* ==================== 动画 ==================== */
+@mixin fade-in($duration: $transition-base) {
+  animation: fadeIn $duration ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@mixin slide-up($duration: $transition-base) {
+  animation: slideUp $duration ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@mixin slide-down($duration: $transition-base) {
+  animation: slideDown $duration ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 响应式断点 ==================== */
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (max-width: 576rpx) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (max-width: 768rpx) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (max-width: 992rpx) {
+      @content;
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "alumni-smartlink",
+  "productName": "校友智联",
+  "version": "1.0.0",
+  "description": "校友供给关系对接平台",
+  "private": true,
+  "author": "Alumni Team",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:electron": "vite build --mode electron",
+    "preview": "vite preview",
+    "electron:dev": "npm run build:electron && electron .",
+    "electron:start": "electron .",
+    "pack": "npm run build:electron && electron-builder --dir",
+    "dist": "npm run build:electron && electron-builder",
+    "dist:win": "npm run build:electron && electron-builder --win",
+    "dist:mac": "npm run build:electron && electron-builder --mac",
+    "dist:linux": "npm run build:electron && electron-builder --linux"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@playwright/test": "^1.59.1",
+    "@stomp/stompjs": "^7.3.0",
+    "axios": "^1.5.0",
+    "element-plus": "^2.3.12",
+    "pinia": "^2.1.6",
+    "sockjs-client": "^1.6.1",
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "vite": "^5.4.21"
+  },
+  "build": {
+    "appId": "com.alumni.smartlink",
+    "productName": "校友智联",
+    "copyright": "Copyright © 2024 Alumni Team",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "校友智联"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "public/icon.icns",
+      "category": "public.app-category.social-networking"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "public/icon.png",
+      "category": "Network"
+    }
+  }
+}

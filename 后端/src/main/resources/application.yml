@@ -1,0 +1,86 @@
+server:
+  port: 5000
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: alumni-platform-backend
+  
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/alumni_platform?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: AlumniHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: false
+    open-in-view: false
+  
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+  
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+jwt:
+  secret: ${JWT_SECRET:local-demo-only-change-this-jwt-secret-before-deployment}
+  # Token 有效期：7天 = 7 * 24 * 60 * 60 * 1000 = 604800000 毫秒
+  expiration: ${JWT_EXPIRATION:604800000}
+  header: Authorization
+  prefix: "Bearer "
+
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:}
+  api-url: ${DEEPSEEK_API_URL:https://api.deepseek.com/v1/chat/completions}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+  timeout: ${DEEPSEEK_TIMEOUT:60000}
+
+hanlp:
+  enable: ${HANLP_ENABLE:true}
+
+logging:
+  level:
+    root: INFO
+    com.alumni: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_PATH:./logs}/alumni-platform.log
+    max-size: 10MB
+    max-history: 30
+
+upload:
+  path: ${UPLOAD_PATH:./uploads}
+  url-prefix: /uploads/
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:3001}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+  max-age: 3600
