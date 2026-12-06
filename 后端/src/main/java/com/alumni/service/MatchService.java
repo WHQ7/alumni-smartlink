@@ -36,7 +36,7 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * 智能匹配服务
- * 使用 TOPSIS 多维度匹配算法
+ * 使用四维加权评分匹配；Topsis 类型和方法名为兼容早期接口而保留。
  */
 @Slf4j
 @Service
@@ -53,7 +53,7 @@ public class MatchService {
     private final ConcurrentHashMap<String, CacheEntry> matchCache = new ConcurrentHashMap<>();
     private static final long CACHE_TTL_HOURS = 24;
 
-    // TOPSIS 维度定义
+    // 当前加权评分维度（历史 TOPSIS 命名保留以兼容客户端）
     private static final List<TopsisDimension> DIMENSIONS = Arrays.asList(
             new TopsisDimension("类别匹配", 0.20, true),
             new TopsisDimension("标签匹配", 0.40, true),
@@ -671,7 +671,7 @@ public class MatchService {
     }
 
     /**
-     * 从决策矩阵计算 TOPSIS 结果
+     * 从决策矩阵计算四维加权结果。方法名为历史命名；当前未计算标准 TOPSIS 理想解距离。
      */
     private List<TopsisResult> calculateTopsisFromMatrix(double[][] matrix, List<?> posts, String postType) {
         int n = posts.size();

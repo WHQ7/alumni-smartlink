@@ -15,7 +15,7 @@
 | 模块 | 实现内容 |
 | --- | --- |
 | 供需发布与检索 | 发布、编辑需求或供给，按类别、学院、地区等条件筛选与搜索 |
-| 智能资源匹配 | 结合类别、标签、关键词及用户背景计算匹配维度，使用 TOPSIS 排序候选供需 |
+| 智能资源匹配 | 按类别、标签、关键词及用户背景计算四项评分，以 20% / 40% / 30% / 10% 加权排序候选供需 |
 | AI 辅助 | 集成 DeepSeek，提供关键词提取、标签建议、匹配说明与 AI 助手；关键词处理包含 HanLP 本地方案 |
 | 沟通与社区 | WebSocket 即时通信、会话与消息、校友圈动态、点赞和评论 |
 | 用户与管理 | JWT 登录、个人资料、校友认证申请与审核、用户及内容管理、统计概览 |
@@ -27,12 +27,20 @@
 | --- | --- |
 | 后端 | Java 21、Spring Boot 2.7.18、Spring Data JPA / Hibernate、Spring Security、JWT |
 | 数据与通信 | MySQL 8、REST API、WebSocket |
-| AI 与匹配 | DeepSeek API、HanLP、TOPSIS 多维排序 |
+| AI 与匹配 | DeepSeek API、HanLP、四维加权匹配与分项解释 |
 | 网页端 | Vue 3、Vite 5、Element Plus、Pinia、Vue Router、Axios |
 | 移动端 | uni-app、Vue 3、Pinia、SCSS |
 | 桌面端 | Electron、electron-builder |
 
 移动端属于 uni-app 跨端实现。仓库中的 Android / iOS 配置用于跨端打包，不代表 Kotlin / Swift 原生客户端。
+
+### 匹配算法说明
+
+当前排序公式为 `score = 0.20 × 类别分 + 0.40 × 标签分 + 0.30 × 关键词分 + 0.10 × 背景分`，分别支持需求找供给、供给找需求，并返回分项依据。
+
+源码中的 `TopsisResult`、`topsisInfo` 和部分方法名保留了早期设计命名，当前实现为**四维加权求和**，没有执行标准 TOPSIS 的理想解距离计算。参赛时期的流程图与截图属于历史资料；介绍当前代码时应以本节及 `MatchService.calculateTopsisFromMatrix` 的实现为准。
+
+DeepSeek 负责关键词、标签、匹配说明与对话等辅助能力，部分关键词和标签处理失败时可回退到 HanLP。基础排序可以在未配置模型密钥时运行；在线 AI 对话仍需要有效密钥。
 
 ## 界面展示
 
@@ -69,7 +77,7 @@
 
 ## 架构与匹配流程
 
-各客户端连接同一 Spring Boot API，由 MySQL 保存用户、供需、会话等业务数据；匹配服务结合本地文本处理、TOPSIS 与 DeepSeek API，提供排序与解释。
+各客户端连接同一 Spring Boot API，由 MySQL 保存用户、供需、会话等业务数据；匹配服务结合本地文本处理、四维加权评分与 DeepSeek API，提供排序与解释。
 
 ![系统部署架构](docs/screenshots/deployment-architecture.png)
 
@@ -206,7 +214,7 @@ alumni-smartlink/
 ├── 后端/                  # Spring Boot API、匹配服务、AI 集成和数据访问
 │   ├── src/main/java/com/alumni/
 │   │   ├── controller/    # REST 接口
-│   │   ├── service/       # TOPSIS、DeepSeek、业务服务
+│   │   ├── service/       # 四维匹配、DeepSeek、业务服务
 │   │   ├── entity/        # JPA 实体
 │   │   ├── repository/    # 数据访问
 │   │   ├── security/      # JWT 与认证
@@ -221,7 +229,7 @@ alumni-smartlink/
 
 ## 关键实现入口
 
-- [MatchService.java](后端/src/main/java/com/alumni/service/MatchService.java)：供需匹配与 TOPSIS 排序。
+- [MatchService.java](后端/src/main/java/com/alumni/service/MatchService.java)：供需匹配与四维加权排序。
 - [DeepSeekService.java](后端/src/main/java/com/alumni/service/DeepSeekService.java)：模型调用、关键词提取和匹配说明。
 - [ScoreCalculator.java](后端/src/main/java/com/alumni/util/ScoreCalculator.java)：匹配维度计算。
 - [网页端 API](网页端/src/api/index.js)：前后端业务接口对接。
@@ -238,3 +246,5 @@ alumni-smartlink/
 - 移动端：`npm run build:h5` 通过。
 
 以上为编译与构建检查，不代表 Android / iOS 原生端验证或完整业务回归测试。
+
+2026-12-06 版本整理：核对当前匹配算法，补充模型降级边界及[本地运行验证记录](docs/运行与实现核对.md)。
